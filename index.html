@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>brasileirão</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background: #f4f6f8; color: #222; }
+
+    header {
+      background: #0a8f3c;
+      color: #fff;
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header .logo img {
+      width: 40px;
+      height: 40px;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: bold;
+      text-transform: lowercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 10px;
+      display: block;
+    }
+
+    nav ul li:hover > ul {
+      display: block;
+    }
+
+    nav ul ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #fff;
+      color: #222;
+      min-width: 200px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      border-radius: 6px;
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    nav ul ul li a {
+      color: #222;
+      padding: 10px 14px;
+      font-weight: normal;
+    }
+
+    nav ul ul li a:hover {
+      background: #f0f0f0;
+    }
+
+    main {
+      padding: 30px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .home-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .home-hero img {
+      width: 120px;
+    }
+
+    .home-hero h2 {
+      font-size: 28px;
+      color: #0a8f3c;
+      text-transform: lowercase;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 18px;
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      color: #0a8f3c;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    table th, table td {
+      border-bottom: 1px solid #ddd;
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    table th {
+      background: #f2f2f2;
+    }
+
+    .team-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .team-header img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+    }
+
+    .section-title {
+      margin: 25px 0 12px;
+      font-size: 22px;
+      color: #0a8f3c;
+    }
+
+    .player-card {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 12px;
+      background: #fafafa;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .player-card img {
+      width: 80px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #0a8f3c;
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      margin-right: 6px;
+    }
+
+    footer {
+      margin-top: 50px;
+      background: #0a8f3c;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 600px) {
+      header { flex-direction: column; gap: 10px; }
+      nav ul { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER / MENU SUPERIOR -->
+  <header>
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Soccerball.svg/512px-Soccerball.svg.png" alt="Bola" />
+      <h1>brasileirão</h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#" onclick="showHome()">HOME</a></li>
+
+        <li>
+          <a href="#" onclick="showSerie('A')">SERIE A</a>
+          <ul>
+            <li><a href="#" onclick="showTeam('A','Flamengo')">Flamengo</a></li>
+            <li><a href="#" onclick="showTeam('A','Palmeiras')">Palmeiras</a></li>
+            <li><a href="#" onclick="showTeam('A','São Paulo')">São Paulo</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#" onclick="showSerie('B')">SERIE B</a>
+          <ul>
+            <li><a href="#" onclick="showTeam('B','Sport')">Sport</a></li>
+            <li><a href="#" onclick="showTeam('B','Ceará')">Ceará</a></li>
+            <li><a href="#" onclick="showTeam('B','Vila Nova')">Vila Nova</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#" onclick="showSerie('C')">SERIE C</a>
+          <ul>
+            <li><a href="#" onclick="showTeam('C','Paysandu')">Paysandu</a></li>
+            <li><a href="#" onclick="showTeam('C','Remo')">Remo</a></li>
+            <li><a href="#" onclick="showTeam('C','Figueirense')">Figueirense</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#" onclick="showSerie('D')">SERIE D</a>
+          <ul>
+            <li><a href="#" onclick="showTeam('D','Tuna Luso')">Tuna Luso</a></li>
+            <li><a href="#" onclick="showTeam('D','Portuguesa-RJ')">Portuguesa-RJ</a></li>
+            <li><a href="#" onclick="showTeam('D','Caldense')">Caldense</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main>
+
+    <!-- HOME -->
+    <section id="home-section">
+      <div class="home-hero">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Soccerball.svg/512px-Soccerball.svg.png" alt="Bola" />
+        <h2>brasileirão</h2>
+        <p>Portal completo do Campeonato Brasileiro — Séries A, B, C e D.</p>
+      </div>
+
+      <div class="grid">
+        <!-- TABELA -->
+        <div class="card">
+          <h3>Tabela Atualizada (Exemplo)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Time</th>
+                <th>P</th>
+                <th>J</th>
+                <th>V</th>
+                <th>E</th>
+                <th>D</th>
+                <th>GP</th>
+                <th>GC</th>
+                <th>SG</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Flamengo</td><td>45</td><td>20</td><td>14</td><td>3</td><td>3</td><td>42</td><td>20</td><td>+22</td></tr>
+              <tr><td>2</td><td>Palmeiras</td><td>43</td><td>20</td><td>13</td><td>4</td><td>3</td><td>38</td><td>19</td><td>+19</td></tr>
+              <tr><td>3</td><td>São Paulo</td><td>39</td><td>20</td><td>11</td><td>6</td><td>3</td><td>31</td><td>18</td><td>+13</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ARTILHEIROS -->
+        <div class="card">
+          <h3>Artilheiros da Temporada (Exemplo)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Jogador</th>
+                <th>Time</th>
+                <th>Gols</th>
+                <th>Jogos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Pedro</td><td>Flamengo</td><td>15</td><td>18</td></tr>
+              <tr><td>Rony</td><td>Palmeiras</td><td>12</td><td>19</td></tr>
+              <tr><td>Calleri</td><td>São Paulo</td><td>11</td><td>20</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO SÉRIE -->
+    <section id="serie-section" class="hidden">
+      <h2 id="serie-title" class="section-title"></h2>
+      <p>Selecione um time no menu para ver dados completos.</p>
+    </section>
+
+    <!-- SEÇÃO TIME -->
+    <section id="team-section" class="hidden">
+      <div class="team-header">
+        <img id="team-logo" src="" alt="Logo do time" />
+        <div>
+          <h2 id="team-name"></h2>
+          <p id="team-serie"></p>
+        </div>
+      </div>
+
+      <!-- DADOS DO TIME -->
+      <h3 class="section-title">Dados do Time</h3>
+      <div class="card" id="team-data"></div>
+
+      <!-- ELENCO -->
+      <h3 class="section-title">Elenco</h3>
+      <div id="players-list"></div>
+
+      <!-- TÉCNICO -->
+      <h3 class="section-title">Técnico</h3>
+      <div class="card" id="coach-data"></div>
+
+      <!-- NEGOCIAÇÕES -->
+      <h3 class="section-title">Negociações (Ano Vigente)</h3>
+      <div class="card" id="transfers-data"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 brasileirão — Projeto educacional e demonstrativo</p>
+  </footer>
+
+  <script>
+    // ============================
+    // BANCO DE DADOS SIMULADO
+    // ============================
+    const data = {
+      A: {
+        Flamengo: {
+          logo: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Flamengo_braz_logo.svg",
+          serie: "Série A",
+          team: {
+            fundacao: 1895,
+            estadio: "Maracanã",
+            titulosBrasileirao: 8,
+            participacoes: "1971–2025",
+            campanhas: [
+              { ano: 2023, posicao: "3º", pontos: 66 },
+              { ano: 2024, posicao: "2º", pontos: 70 },
+              { ano: 2025, posicao: "1º", pontos: 75 }
+            ]
+          },
+          coach: {
+            nome: "Tite",
+            nascimento: "25/05/1961",
+            nacionalidade: "Brasil",
+            clubes: ["Grêmio", "Internacional", "Corinthians", "Seleção Brasileira", "Flamengo"],
+            titulos: ["Libertadores 2012", "Mundial 2012", "Brasileirão 2015", "Copa América 2019"],
+            selecao: "Brasil"
+          },
+          transfers: [
+            { jogador: "Atacante X", tipo: "Compra", valor: "R$ 25 milhões", origem: "Clube Y" },
+            { jogador: "Zagueiro Z", tipo: "Venda", valor: "€ 8 milhões", destino: "Clube Europeu" }
+          ],
+          players: [
+            {
+              nome: "Pedro",
+              nascimento: "20/06/1997",
+              posicao: "Atacante",
+              jogosBrasileirao: 180,
+              gols: 95,
+              clubes: ["Fluminense", "Fiorentina", "Flamengo"],
+              titulos: ["Libertadores 2022", "Copa do Brasil 2022"],
+              selecao: { jogou: true, nome: "Brasil", jogos: 8, gols: 3 },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/5/5a/Pedro_Flamengo_2022.jpg"
+            },
+            {
+              nome: "Gerson",
+              nascimento: "20/05/1997",
+              posicao: "Meio-campista",
+              jogosBrasileirao: 210,
+              gols: 28,
+              clubes: ["Fluminense", "Roma", "Fiorentina", "Marseille", "Flamengo"],
+              titulos: ["Libertadores 2019", "Brasileirão 2019", "Brasileirão 2020"],
+              selecao: { jogou: true, nome: "Brasil", jogos: 10, gols: 1 },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/2/2b/Gerson_Flamengo_2021.jpg"
+            },
+            {
+              nome: "Rossi",
+              nascimento: "21/01/1995",
+              posicao: "Goleiro",
+              jogosBrasileirao: 120,
+              golsSofridos: 110,
+              clubes: ["Boca Juniors", "Flamengo"],
+              titulos: ["Copa do Brasil 2022"],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/6/69/Agustin_Rossi_2023.jpg"
+            }
+          ]
+        },
+
+        Palmeiras: {
+          logo: "https://upload.wikimedia.org/wikipedia/commons/1/10/Palmeiras_logo.svg",
+          serie: "Série A",
+          team: {
+            fundacao: 1914,
+            estadio: "Allianz Parque",
+            titulosBrasileirao: 12,
+            participacoes: "1971–2025",
+            campanhas: [
+              { ano: 2023, posicao: "1º", pontos: 70 },
+              { ano: 2024, posicao: "1º", pontos: 72 },
+              { ano: 2025, posicao: "2º", pontos: 73 }
+            ]
+          },
+          coach: {
+            nome: "Abel Ferreira",
+            nascimento: "22/12/1978",
+            nacionalidade: "Portugal",
+            clubes: ["Braga", "PAOK", "Palmeiras"],
+            titulos: ["Libertadores 2020", "Libertadores 2021", "Brasileirão 2022", "Brasileirão 2023"],
+            selecao: "Portugal (base)"
+          },
+          transfers: [
+            { jogador: "Lateral Y", tipo: "Compra", valor: "R$ 18 milhões", origem: "Clube A" },
+            { jogador: "Meia Z", tipo: "Venda", valor: "€ 10 milhões", destino: "Clube Europeu" }
+          ],
+          players: [
+            {
+              nome: "Rony",
+              nascimento: "11/05/1995",
+              posicao: "Atacante",
+              jogosBrasileirao: 230,
+              gols: 60,
+              clubes: ["Remo", "Cruzeiro", "Athletico-PR", "Palmeiras"],
+              titulos: ["Libertadores 2020", "Libertadores 2021", "Brasileirão 2022", "Brasileirão 2023"],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/4/4b/Rony_Palmeiras_2021.jpg"
+            },
+            {
+              nome: "Raphael Veiga",
+              nascimento: "19/06/1995",
+              posicao: "Meio-campista",
+              jogosBrasileirao: 240,
+              gols: 75,
+              clubes: ["Coritiba", "Athletico-PR", "Palmeiras"],
+              titulos: ["Libertadores 2020", "Libertadores 2021", "Brasileirão 2022", "Brasileirão 2023"],
+              selecao: { jogou: true, nome: "Brasil", jogos: 2, gols: 0 },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/0/06/Raphael_Veiga_2021.jpg"
+            },
+            {
+              nome: "Weverton",
+              nascimento: "13/12/1987",
+              posicao: "Goleiro",
+              jogosBrasileirao: 350,
+              golsSofridos: 290,
+              clubes: ["Corinthians", "Athletico-PR", "Palmeiras"],
+              titulos: ["Libertadores 2020", "Libertadores 2021", "Brasileirão 2022", "Brasileirão 2023"],
+              selecao: { jogou: true, nome: "Brasil", jogos: 10, gols: 0 },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/2/2b/Weverton_Palmeiras_2021.jpg"
+            }
+          ]
+        },
+
+        "São Paulo": {
+          logo: "https://upload.wikimedia.org/wikipedia/commons/6/6f/Brasao_do_Sao_Paulo_Futebol_Clube.svg",
+          serie: "Série A",
+          team: {
+            fundacao: 1930,
+            estadio: "Morumbi",
+            titulosBrasileirao: 6,
+            participacoes: "1971–2025",
+            campanhas: [
+              { ano: 2023, posicao: "10º", pontos: 50 },
+              { ano: 2024, posicao: "8º", pontos: 54 },
+              { ano: 2025, posicao: "6º", pontos: 58 }
+            ]
+          },
+          coach: {
+            nome: "Luis Zubeldía",
+            nascimento: "13/01/1981",
+            nacionalidade: "Argentina",
+            clubes: ["Lanús", "LDU", "São Paulo"],
+            titulos: ["Copa Sul-Americana 2013", "Campeonato Paulista 2025"],
+            selecao: "Nenhuma"
+          },
+          transfers: [
+            { jogador: "Volante A", tipo: "Compra", valor: "R$ 12 milhões", origem: "Clube B" },
+            { jogador: "Atacante C", tipo: "Venda", valor: "€ 6 milhões", destino: "Clube Europeu" }
+          ],
+          players: [
+            {
+              nome: "Calleri",
+              nascimento: "12/09/1993",
+              posicao: "Atacante",
+              jogosBrasileirao: 190,
+              gols: 70,
+              clubes: ["All Boys", "Boca Juniors", "West Ham", "Las Palmas", "São Paulo"],
+              titulos: ["Copa do Brasil 2023"],
+              selecao: { jogou: true, nome: "Argentina", jogos: 3, gols: 1 },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Jonathan_Calleri_2022.jpg"
+            },
+            {
+              nome: "Lucas Moura",
+              nascimento: "13/08/1992",
+              posicao: "Meia/Atacante",
+              jogosBrasileirao: 210,
+              gols: 55,
+              clubes: ["São Paulo", "PSG", "Tottenham", "São Paulo"],
+              titulos: ["Copa do Brasil 2023"],
+              selecao: { jogou: true, nome: "Brasil", jogos: 36, gols: 4 },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/4/43/Lucas_Moura_2023.jpg"
+            },
+            {
+              nome: "Rafael",
+              nascimento: "17/06/1989",
+              posicao: "Goleiro",
+              jogosBrasileirao: 260,
+              golsSofridos: 240,
+              clubes: ["Santos", "Napoli", "Sampdoria", "Cruzeiro", "São Paulo"],
+              titulos: ["Copa do Brasil 2023"],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/3/36/Rafael_Cabral_2022.jpg"
+            }
+          ]
+        }
+      },
+
+      B: {
+        Sport: {
+          logo: "https://upload.wikimedia.org/wikipedia/commons/1/15/Sport_Club_do_Recife_logo.svg",
+          serie: "Série B",
+          team: {
+            fundacao: 1905,
+            estadio: "Ilha do Retiro",
+            titulosBrasileirao: 1,
+            participacoes: "1971–2025",
+            campanhas: [
+              { ano: 2023, posicao: "7º", pontos: 60 },
+              { ano: 2024, posicao: "5º", pontos: 62 }
+            ]
+          },
+          coach: {
+            nome: "Mariano Soso",
+            nascimento: "07/03/1981",
+            nacionalidade: "Argentina",
+            clubes: ["Melgar", "Sport"],
+            titulos: ["Campeonato Pernambucano 2024"],
+            selecao: "Nenhuma"
+          },
+          transfers: [
+            { jogador: "Atacante D", tipo: "Compra", valor: "R$ 5 milhões", origem: "Clube C" }
+          ],
+          players: [
+            {
+              nome: "Vagner Love",
+              nascimento: "11/06/1984",
+              posicao: "Atacante",
+              jogosBrasileirao: 420,
+              gols: 140,
+              clubes: ["Palmeiras", "CSKA", "Flamengo", "Sport"],
+              titulos: ["Brasileirão 2016"],
+              selecao: { jogou: true, nome: "Brasil", jogos: 20, gols: 4 },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/2/2c/Vagner_Love_2017.jpg"
+            },
+            {
+              nome: "Lucas Lima",
+              nascimento: "09/07/1990",
+              posicao: "Meio-campista",
+              jogosBrasileirao: 310,
+              gols: 35,
+              clubes: ["Internacional", "Sporting", "Santos", "Palmeiras", "Sport"],
+              titulos: ["Copa do Brasil 2015"],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/4/4f/Lucas_Lima_2020.jpg"
+            },
+            {
+              nome: "Caíque França",
+              nascimento: "06/02/1995",
+              posicao: "Goleiro",
+              jogosBrasileirao: 110,
+              golsSofridos: 130,
+              clubes: ["Corinthians", "Sport"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/6/6b/Caique_Franca_2022.jpg"
+            }
+          ]
+        },
+
+        Ceará: {
+          logo: "https://upload.wikimedia.org/wikipedia/commons/3/3b/Cear%C3%A1_Sporting_Club_logo.svg",
+          serie: "Série B",
+          team: {
+            fundacao: 1914,
+            estadio: "Castelão",
+            titulosBrasileirao: 0,
+            participacoes: "1971–2025",
+            campanhas: [
+              { ano: 2023, posicao: "11º", pontos: 52 },
+              { ano: 2024, posicao: "9º", pontos: 55 }
+            ]
+          },
+          coach: {
+            nome: "Vagner Mancini",
+            nascimento: "03/10/1966",
+            nacionalidade: "Brasil",
+            clubes: ["Atlético-GO", "Corinthians", "América-MG", "Ceará"],
+            titulos: ["Copa do Nordeste 2013"],
+            selecao: "Nenhuma"
+          },
+          transfers: [
+            { jogador: "Zagueiro E", tipo: "Compra", valor: "R$ 3 milhões", origem: "Clube D" }
+          ],
+          players: [
+            {
+              nome: "Erick",
+              nascimento: "01/07/1994",
+              posicao: "Atacante",
+              jogosBrasileirao: 190,
+              gols: 45,
+              clubes: ["Náutico", "Ceará"],
+              titulos: ["Copa do Nordeste 2020"],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/0/04/Erick_Ceara_2022.jpg"
+            },
+            {
+              nome: "Richardson",
+              nascimento: "26/07/1991",
+              posicao: "Volante",
+              jogosBrasileirao: 260,
+              gols: 15,
+              clubes: ["Fluminense", "Ceará"],
+              titulos: ["Copa do Nordeste 2020"],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/5/5c/Richardson_Ceara_2022.jpg"
+            },
+            {
+              nome: "João Ricardo",
+              nascimento: "17/06/1988",
+              posicao: "Goleiro",
+              jogosBrasileirao: 300,
+              golsSofridos: 320,
+              clubes: ["América-MG", "Ceará"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/7/7a/Joao_Ricardo_goalkeeper_2022.jpg"
+            }
+          ]
+        },
+
+        "Vila Nova": {
+          logo: "https://upload.wikimedia.org/wikipedia/commons/0/09/Vila_Nova_FC_logo.svg",
+          serie: "Série B",
+          team: {
+            fundacao: 1943,
+            estadio: "Onésio Brasileiro Alvarenga",
+            titulosBrasileirao: 0,
+            participacoes: "1971–2025",
+            campanhas: [
+              { ano: 2023, posicao: "8º", pontos: 59 },
+              { ano: 2024, posicao: "6º", pontos: 61 }
+            ]
+          },
+          coach: {
+            nome: "Luizinho Lopes",
+            nascimento: "09/09/1981",
+            nacionalidade: "Brasil",
+            clubes: ["Mirassol", "Vila Nova"],
+            titulos: ["Campeonato Goiano 2024"],
+            selecao: "Nenhuma"
+          },
+          transfers: [
+            { jogador: "Meia F", tipo: "Compra", valor: "R$ 2 milhões", origem: "Clube E" }
+          ],
+          players: [
+            {
+              nome: "Alesson",
+              nascimento: "02/02/1996",
+              posicao: "Atacante",
+              jogosBrasileirao: 150,
+              gols: 40,
+              clubes: ["Paraná", "Vila Nova"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/3/3d/Alesson_Vila_Nova_2022.jpg"
+            },
+            {
+              nome: "Ralf",
+              nascimento: "15/04/1984",
+              posicao: "Volante",
+              jogosBrasileirao: 430,
+              gols: 35,
+              clubes: ["Corinthians", "Vila Nova"],
+              titulos: ["Libertadores 2012", "Mundial 2012"],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/6/63/Ralf_2017.jpg"
+            },
+            {
+              nome: "Georgemy",
+              nascimento: "13/04/1994",
+              posicao: "Goleiro",
+              jogosBrasileirao: 90,
+              golsSofridos: 110,
+              clubes: ["Grêmio", "Vila Nova"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/9/90/Georgemy_2022.jpg"
+            }
+          ]
+        }
+      },
+
+      C: {
+        Paysandu: {
+          logo: "https://upload.wikimedia.org/wikipedia/commons/6/6b/Paysandu_Sport_Club_logo.svg",
+          serie: "Série C",
+          team: {
+            fundacao: 1914,
+            estadio: "Curuzu",
+            titulosBrasileirao: 0,
+            participacoes: "1980–2025",
+            campanhas: [
+              { ano: 2023, posicao: "5º", pontos: 29 },
+              { ano: 2024, posicao: "4º", pontos: 31 }
+            ]
+          },
+          coach: {
+            nome: "Hélio dos Anjos",
+            nascimento: "07/03/1958",
+            nacionalidade: "Brasil",
+            clubes: ["Goiás", "Atlético-GO", "Paysandu"],
+            titulos: ["Copa Verde 2016"],
+            selecao: "Nenhuma"
+          },
+          transfers: [
+            { jogador: "Atacante G", tipo: "Compra", valor: "R$ 800 mil", origem: "Clube F" }
+          ],
+          players: [
+            {
+              nome: "Mário Sérgio",
+              nascimento: "02/09/1990",
+              posicao: "Atacante",
+              jogosBrasileirao: 120,
+              gols: 35,
+              clubes: ["Paysandu", "Remo"],
+              titulos: ["Copa Verde 2016"],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/5/55/Mario_Sergio_Paysandu_2022.jpg"
+            },
+            {
+              nome: "Bileu",
+              nascimento: "24/02/1994",
+              posicao: "Meio-campista",
+              jogosBrasileirao: 140,
+              gols: 20,
+              clubes: ["Santa Cruz", "Paysandu"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/8/8f/Bileu_Paysandu_2022.jpg"
+            },
+            {
+              nome: "Thiago Coelho",
+              nascimento: "28/02/1989",
+              posicao: "Goleiro",
+              jogosBrasileirao: 210,
+              golsSofridos: 230,
+              clubes: ["Corinthians", "Chapecoense", "Paysandu"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/2/2f/Thiago_Coelho_goalkeeper_2021.jpg"
+            }
+          ]
+        },
+
+        Remo: {
+          logo: "https://upload.wikimedia.org/wikipedia/commons/1/1b/Clube_do_Remo_logo.svg",
+          serie: "Série C",
+          team: {
+            fundacao: 1905,
+            estadio: "Baenão",
+            titulosBrasileirao: 0,
+            participacoes: "1980–2025",
+            campanhas: [
+              { ano: 2023, posicao: "7º", pontos: 25 },
+              { ano: 2024, posicao: "6º", pontos: 27 }
+            ]
+          },
+          coach: {
+            nome: "Ricardo Catalá",
+            nascimento: "07/03/1984",
+            nacionalidade: "Brasil",
+            clubes: ["Portuguesa", "Remo"],
+            titulos: ["Campeonato Paraense 2024"],
+            selecao: "Nenhuma"
+          },
+          transfers: [
+            { jogador: "Lateral H", tipo: "Compra", valor: "R$ 700 mil", origem: "Clube G" }
+          ],
+          players: [
+            {
+              nome: "Pedro Rocha",
+              nascimento: "07/10/1994",
+              posicao: "Atacante",
+              jogosBrasileirao: 180,
+              gols: 42,
+              clubes: ["Grêmio", "Spartak Moscou", "Cruzeiro", "Remo"],
+              titulos: ["Copa do Brasil 2016"],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/1/18/Pedro_Rocha_2022.jpg"
+            },
+            {
+              nome: "Paulinho",
+              nascimento: "10/01/1992",
+              posicao: "Volante",
+              jogosBrasileirao: 200,
+              gols: 18,
+              clubes: ["Coritiba", "Remo"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/5/5a/Paulinho_Remo_2022.jpg"
+            },
+            {
+              nome: "Vinícius",
+              nascimento: "09/03/1993",
+              posicao: "Goleiro",
+              jogosBrasileirao: 160,
+              golsSofridos: 180,
+              clubes: ["Fluminense", "Remo"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/8/8a/Vinicius_goalkeeper_2021.jpg"
+            }
+          ]
+        },
+
+        Figueirense: {
+          logo: "https://upload.wikimedia.org/wikipedia/commons/4/4f/Figueirense_FC_logo.svg",
+          serie: "Série C",
+          team: {
+            fundacao: 1921,
+            estadio: "Orlando Scarpelli",
+            titulosBrasileirao: 0,
+            participacoes: "1974–2025",
+            campanhas: [
+              { ano: 2023, posicao: "9º", pontos: 24 },
+              { ano: 2024, posicao: "8º", pontos: 26 }
+            ]
+          },
+          coach: {
+            nome: "Thiago Carvalho",
+            nascimento: "21/03/1988",
+            nacionalidade: "Brasil",
+            clubes: ["Chapecoense", "Figueirense"],
+            titulos: [],
+            selecao: "Nenhuma"
+          },
+          transfers: [
+            { jogador: "Atacante I", tipo: "Compra", valor: "R$ 600 mil", origem: "Clube H" }
+          ],
+          players: [
+            {
+              nome: "Nicolas",
+              nascimento: "15/02/1990",
+              posicao: "Atacante",
+              jogosBrasileirao: 220,
+              gols: 65,
+              clubes: ["Paysandu", "Figueirense"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/0/0d/Nicolas_Paysandu_2021.jpg"
+            },
+            {
+              nome: "Bruno Silva",
+              nascimento: "22/04/1986",
+              posicao: "Volante",
+              jogosBrasileirao: 300,
+              gols: 22,
+              clubes: ["Botafogo", "Cruzeiro", "Figueirense"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/6/6d/Bruno_Silva_2018.jpg"
+            },
+            {
+              nome: "Wilson",
+              nascimento: "16/10/1984",
+              posicao: "Goleiro",
+              jogosBrasileirao: 350,
+              golsSofridos: 360,
+              clubes: ["Coritiba", "Figueirense"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/5/5c/Wilson_goalkeeper_2019.jpg"
+            }
+          ]
+        }
+      },
+
+      D: {
+        "Tuna Luso": {
+          logo: "https://upload.wikimedia.org/wikipedia/commons/3/34/Tuna_Luso_Brasileira_logo.svg",
+          serie: "Série D",
+          team: {
+            fundacao: 1941,
+            estadio: "Francisco Vasques",
+            titulosBrasileirao: 0,
+            participacoes: "2009–2025",
+            campanhas: [
+              { ano: 2023, posicao: "Fase de grupos" },
+              { ano: 2024, posicao: "Oitavas" }
+            ]
+          },
+          coach: {
+            nome: "Julio Cesar Nunes",
+            nascimento: "12/08/1972",
+            nacionalidade: "Brasil",
+            clubes: ["Tuna Luso"],
+            titulos: ["Campeonato Paraense 2024"],
+            selecao: "Nenhuma"
+          },
+          transfers: [
+            { jogador: "Meia J", tipo: "Compra", valor: "R$ 300 mil", origem: "Clube I" }
+          ],
+          players: [
+            {
+              nome: "Dedé",
+              nascimento: "14/03/1992",
+              posicao: "Zagueiro",
+              jogosBrasileirao: 140,
+              gols: 8,
+              clubes: ["Tuna Luso"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/3/3c/Dede_defender_2020.jpg"
+            },
+            {
+              nome: "Jefferson",
+              nascimento: "20/11/1994",
+              posicao: "Atacante",
+              jogosBrasileirao: 120,
+              gols: 35,
+              clubes: ["Tuna Luso"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/8/8d/Jefferson_forward_2021.jpg"
+            },
+            {
+              nome: "Lucão",
+              nascimento: "09/09/1996",
+              posicao: "Goleiro",
+              jogosBrasileirao: 90,
+              golsSofridos: 95,
+              clubes: ["Tuna Luso"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/9/99/Lucao_goalkeeper_2021.jpg"
+            }
+          ]
+        },
+
+        "Portuguesa-RJ": {
+          logo: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Associacao_Portuguesa_de_Desportos_logo.svg",
+          serie: "Série D",
+          team: {
+            fundacao: 1920,
+            estadio: "Luso-Brasileiro",
+            titulosBrasileirao: 0,
+            participacoes: "2009–2025",
+            campanhas: [
+              { ano: 2023, posicao: "Fase de grupos" },
+              { ano: 2024, posicao: "16 avos" }
+            ]
+          },
+          coach: {
+            nome: "Felipe Surian",
+            nascimento: "10/09/1981",
+            nacionalidade: "Brasil",
+            clubes: ["Volta Redonda", "Portuguesa-RJ"],
+            titulos: ["Série C 2016"],
+            selecao: "Nenhuma"
+          },
+          transfers: [
+            { jogador: "Zagueiro K", tipo: "Compra", valor: "R$ 350 mil", origem: "Clube J" }
+          ],
+          players: [
+            {
+              nome: "Chay",
+              nascimento: "16/02/1990",
+              posicao: "Meia",
+              jogosBrasileirao: 210,
+              gols: 45,
+              clubes: ["Botafogo", "Portuguesa-RJ"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/7/7c/Chay_midfielder_2022.jpg"
+            },
+            {
+              nome: "Diego Guerra",
+              nascimento: "11/01/1995",
+              posicao: "Atacante",
+              jogosBrasileirao: 130,
+              gols: 28,
+              clubes: ["Portuguesa-RJ"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/6/64/Diego_Guerra_forward_2021.jpg"
+            },
+            {
+              nome: "Tom",
+              nascimento: "07/07/1988",
+              posicao: "Goleiro",
+              jogosBrasileirao: 170,
+              golsSofridos: 190,
+              clubes: ["Portuguesa-RJ"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/4/4d/Tom_goalkeeper_2020.jpg"
+            }
+          ]
+        },
+
+        Caldense: {
+          logo: "https://upload.wikimedia.org/wikipedia/commons/5/5d/Associa%C3%A7%C3%A3o_Atl%C3%A9tica_Caldense_logo.svg",
+          serie: "Série D",
+          team: {
+            fundacao: 1925,
+            estadio: "Ronaldão",
+            titulosBrasileirao: 0,
+            participacoes: "2009–2025",
+            campanhas: [
+              { ano: 2023, posicao: "Fase de grupos" },
+              { ano: 2024, posicao: "Fase de grupos" }
+            ]
+          },
+          coach: {
+            nome: "Thiago Oliveira",
+            nascimento: "14/02/1980",
+            nacionalidade: "Brasil",
+            clubes: ["Caldense"],
+            titulos: [],
+            selecao: "Nenhuma"
+          },
+          transfers: [
+            { jogador: "Atacante L", tipo: "Compra", valor: "R$ 250 mil", origem: "Clube K" }
+          ],
+          players: [
+            {
+              nome: "Renan",
+              nascimento: "19/03/1993",
+              posicao: "Zagueiro",
+              jogosBrasileirao: 150,
+              gols: 10,
+              clubes: ["Caldense"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/2/23/Renan_defender_2021.jpg"
+            },
+            {
+              nome: "João Victor",
+              nascimento: "27/08/1997",
+              posicao: "Atacante",
+              jogosBrasileirao: 110,
+              gols: 32,
+              clubes: ["Caldense"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/7/7e/Joao_Victor_forward_2021.jpg"
+            },
+            {
+              nome: "Glauco",
+              nascimento: "05/05/1988",
+              posicao: "Goleiro",
+              jogosBrasileirao: 190,
+              golsSofridos: 200,
+              clubes: ["Caldense"],
+              titulos: [],
+              selecao: { jogou: false },
+              foto: "https://upload.wikimedia.org/wikipedia/commons/5/58/Glauco_goalkeeper_2020.jpg"
+            }
+          ]
+        }
+      }
+    };
+
+    // ============================
+    // FUNÇÕES DE NAVEGAÇÃO
+    // ============================
+    function hideAll() {
+      document.getElementById('home-section').classList.add('hidden');
+      document.getElementById('serie-section').classList.add('hidden');
+      document.getElementById('team-section').classList.add('hidden');
+    }
+
+    function showHome() {
+      hideAll();
+      document.getElementById('home-section').classList.remove('hidden');
+    }
+
+    function showSerie(serie) {
+      hideAll();
+      const section = document.getElementById('serie-section');
+      document.getElementById('serie-title').innerText = `Série ${serie}`;
+      section.classList.remove('hidden');
+    }
+
+    function showTeam(serie, teamName) {
+      hideAll();
+      const team = data[serie][teamName];
+
+      document.getElementById('team-section').classList.remove('hidden');
+      document.getElementById('team-name').innerText = teamName;
+      document.getElementById('team-serie').innerText = team.serie;
+      document.getElementById('team-logo').src = team.logo;
+
+      // Dados do time
+      const teamDataDiv = document.getElementById('team-data');
+      const t = team.team;
+      teamDataDiv.innerHTML = `
+        <p><strong>Fundação:</strong> ${t.fundacao}</p>
+        <p><strong>Estádio:</strong> ${t.estadio}</p>
+        <p><strong>Títulos do Brasileirão:</strong> ${t.titulosBrasileirao}</p>
+        <p><strong>Participações:</strong> ${t.participacoes}</p>
+        <h4>Campanhas recentes</h4>
+        <ul>
+          ${t.campanhas.map(c => `<li>${c.ano}: ${c.posicao}${c.pontos ? ` (${c.pontos} pts)` : ''}</li>`).join('')}
+        </ul>
+      `;
+
+      // Técnico
+      const c = team.coach;
+      const coachDiv = document.getElementById('coach-data');
+      coachDiv.innerHTML = `
+        <p><strong>Nome:</strong> ${c.nome}</p>
+        <p><strong>Nascimento:</strong> ${c.nascimento}</p>
+        <p><strong>Nacionalidade:</strong> ${c.nacionalidade}</p>
+        <p><strong>Clubes:</strong> ${c.clubes.join(', ')}</p>
+        <p><strong>Títulos:</strong> ${c.titulos.length ? c.titulos.join(', ') : 'Nenhum'}</p>
+        <p><strong>Seleção:</strong> ${c.selecao}</p>
+      `;
+
+      // Negociações
+      const transfersDiv = document.getElementById('transfers-data');
+      if (team.transfers.length === 0) {
+        transfersDiv.innerHTML = '<p>Sem negociações registradas.</p>';
+      } else {
+        transfersDiv.innerHTML = `
+          <ul>
+            ${team.transfers.map(tr => `<li><strong>${tr.jogador}</strong> — ${tr.tipo} (${tr.valor}) | ${tr.origem || tr.destino}</li>`).join('')}
+          </ul>
+        `;
+      }
+
+      // Elenco
+      const playersDiv = document.getElementById('players-list');
+      playersDiv.innerHTML = '';
+      team.players.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'player-card';
+
+        const selecaoInfo = p.selecao.jogou
+          ? `Jogou pela ${p.selecao.nome} — ${p.selecao.jogos} jogos, ${p.selecao.gols ?? 0} gols`
+          : 'Nunca atuou por seleção';
+
+        const estatisticaPrincipal = p.posicao === 'Goleiro'
+          ? `<strong>Gols sofridos:</strong> ${p.golsSofridos}`
+          : `<strong>Gols marcados:</strong> ${p.gols}`;
+
+        card.innerHTML = `
+          <img src="${p.foto}" alt="${p.nome}" />
+          <div>
+            <h4>${p.nome}</h4>
+            <p><span class="badge">${p.posicao}</span></p>
+            <p><strong>Nascimento:</strong> ${p.nascimento}</p>
+            <p><strong>Jogos no Brasileirão:</strong> ${p.jogosBrasileirao}</p>
+            <p>${estatisticaPrincipal}</p>
+            <p><strong>Clubes:</strong> ${p.clubes.join(', ')}</p>
+            <p><strong>Títulos:</strong> ${p.titulos.length ? p.titulos.join(', ') : 'Nenhum'}</p>
+            <p><strong>Seleção:</strong> ${selecaoInfo}</p>
+          </div>
+        `;
+
+        playersDiv.appendChild(card);
+      });
+    }
+
+    // Mostrar home ao carregar
+    showHome();
+  </script>
+
+</body>
+          </div>
+        `;
+
+        playersDiv.appendChild(card);
+      });
+    }
+
+    // Iniciar sempre na HOME
+    showHome();
+  </script>
+
+</body>
+</html>
